@@ -1,0 +1,152 @@
+:root {
+  --blue: hsl(246, 80%, 60%);
+  --work: hsl(15, 100%, 70%);
+  --play: hsl(195, 74%, 62%);
+  --study: hsl(348, 100%, 68%);
+  --exercise: hsl(145, 58%, 55%);
+  --social: hsl(264, 64%, 52%);
+  --self-care: hsl(43, 84%, 65%);
+  --very-dark-blue: hsl(226, 43%, 10%);
+  --dark-blue: hsl(235, 46%, 20%);
+  --desaturated-blue: hsl(235, 45%, 61%);
+  --pale-blue: hsl(236, 100%, 87%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Rubik", sans-serif;
+}
+
+body {
+  background-color: var(--very-dark-blue);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: white;
+}
+
+.dashboard {
+  display: flex;
+  gap: 25px;
+  padding: 20px;
+}
+
+/* Profile Card */
+.profile-card {
+  grid-row: span 2;
+  background-color: var(--dark-blue);
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.profile-top {
+  background-color: var(--blue);
+  padding: 30px;
+  border-radius: 15px;
+  height: 70%;
+}
+
+.avatar {
+  width: 70px;
+  border: 3px solid white;
+  border-radius: 50%;
+  margin-bottom: 30px;
+}
+
+.profile-nav {
+  padding: 25px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.profile-nav button {
+  background: none;
+  border: none;
+  color: var(--desaturated-blue);
+  text-align: left;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.profile-nav button.active,
+.profile-nav button:hover {
+  color: white;
+}
+
+/* Activity Cards */
+.card {
+  border-radius: 15px;
+  padding-top: 40px; /* Space for the background icon */
+  position: relative;
+  overflow: hidden;
+}
+
+.card-inner {
+  background-color: var(--dark-blue);
+  height: 100%;
+  padding: 25px;
+  border-radius: 15px 15px 0 0;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.card-inner:hover {
+  background-color: #33397a;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.current-hrs {
+  font-size: 48px;
+  font-weight: 300;
+  display: block;
+}
+.previous-hrs {
+  color: var(--pale-blue);
+  font-size: 14px;
+}
+
+/* Category Colors */
+.work {
+  background-color: var(--work);
+}
+.play {
+  background-color: var(--play);
+}
+.study {
+  background-color: var(--study);
+}
+.exercise {
+  background-color: var(--exercise);
+}
+.social {
+  background-color: var(--social);
+}
+.self-care {
+  background-color: var(--self-care);
+}
+
+#times {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+@media (max-width: 1000px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+    width: 90%;
+  }
+  #times {
+    grid-template-columns: 1fr;
+  }
+}

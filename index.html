@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Time Tracking Dashboard</title>
+  </head>
+  <body>
+    <main class="dashboard">
+      <section class="profile-card">
+        <div class="profile-top">
+          <img
+            src="images/image-jeremy.png"
+            alt="Jeremy Robson"
+            class="avatar"
+          />
+          <div class="report-info">
+            <p>Report for</p>
+            <h1>Jeremy Robson</h1>
+          </div>
+        </div>
+        <div class="profile-nav">
+          <button class="daily">Daily</button>
+          <button class="weekly">Weekly</button>
+          <button class="monthly">Monthly</button>
+        </div>
+      </section>
+      <div id="times"></div>
+    </main>
+    <script>
+      const daily = document.querySelector(".daily");
+      const weekly = document.querySelector(".weekly");
+      const monthly = document.querySelector(".monthly");
+
+      const times = document.getElementById("times");
+      const URL = "./data.json";
+
+      async function loadDaily() {
+        const res = await fetch(URL);
+        const data = await res.json();
+
+        times.innerHTML = "";
+
+        for (let i = 0; i < data.length; i++) {
+          const job = data[i];
+          const card = document.createElement("div");
+
+          card.innerHTML = `<div class="card work">
+        <div class="card-inner">
+          <div class="card-header">
+            <span>${job.title}</span>
+            <img src="images/icon-ellipsis.svg" />
+          </div>
+          <div class="card-body">
+            <span class="current-hrs">${job.timeframes.daily.current}hrs</span>
+            <span class="previous-hrs">Last Week - ${job.timeframes.daily.previous}hrs</span>
+          </div>
+        </div>
+      </div> `;
+          times.appendChild(card);
+        }
+      }
+
+      daily.addEventListener("click", loadDaily);
+
+      async function loadWeekly() {
+        const res = await fetch(URL);
+        const data = await res.json();
+
+        times.innerHTML = "";
+
+        for (let i = 0; i < data.length; i++) {
+          const job = data[i];
+          const card = document.createElement("div");
+
+          card.innerHTML = `
+        <div class="card work">
+          <div class="card-inner">
+            <div class="card-header">
+              <span>${job.title}</span>
+              <img src="images/icon-ellipsis.svg" />
+            </div>
+            <div class="card-body">
+              <span class="current-hrs">
+                ${job.timeframes.weekly.current}hrs
+              </span>
+              <span class="previous-hrs">
+                Last Week - ${job.timeframes.weekly.previous}hrs
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+
+          times.appendChild(card);
+        }
+      }
+
+      async function loadMonthly() {
+        const res = await fetch(URL);
+        const data = await res.json();
+
+        times.innerHTML = "";
+
+        for (let i = 0; i < data.length; i++) {
+          const job = data[i];
+          const card = document.createElement("div");
+
+          card.innerHTML = `
+        <div class="card work">
+          <div class="card-inner">
+            <div class="card-header">
+              <span>${job.title}</span>
+              <img src="images/icon-ellipsis.svg" />
+            </div>
+            <div class="card-body">
+              <span class="current-hrs">
+                ${job.timeframes.monthly.current}hrs
+              </span>
+              <span class="previous-hrs">
+                Last Month - ${job.timeframes.monthly.previous}hrs
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+
+          times.appendChild(card);
+        }
+      }
+
+      daily.addEventListener("click", loadDaily);
+      weekly.addEventListener("click", loadWeekly);
+      monthly.addEventListener("click", loadMonthly);
+    </script>
+  </body>
+</html>
